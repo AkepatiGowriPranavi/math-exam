@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple, timed mathematics exam.">
+  <title>Math Exam</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="questions.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="answer-sheet" aria-labelledby="page-title">
+      <header class="sheet-header">
+        <p class="eyebrow">Mathematics · Examination</p>
+        <h1 id="page-title">Math Exam</h1>
+      </header>
+
+      <!-- Start screen -->
+      <section id="start-screen" class="screen" aria-labelledby="start-title">
+        <h2 id="start-title">Ready to begin?</h2>
+        <p class="intro">Take your time, read each question carefully, and check your work before submitting.</p>
+        <dl class="exam-details">
+          <div><dt>Questions</dt><dd id="question-count"></dd></div>
+          <div><dt>Time allowed</dt><dd id="exam-duration"></dd></div>
+        </dl>
+        <form id="start-form" novalidate>
+          <label for="student-name">Your name</label>
+          <input id="student-name" name="studentName" type="text" autocomplete="name" maxlength="80" required>
+          <p id="name-error" class="field-error" role="alert" hidden>Please enter your name before starting.</p>
+          <button class="button button-primary" type="submit">Start exam</button>
+        </form>
+      </section>
+
+      <!-- Exam screen -->
+      <section id="exam-screen" class="screen" aria-labelledby="question-heading" hidden>
+        <div class="exam-toolbar">
+          <p id="question-position" class="question-position"></p>
+          <p id="timer" class="timer" role="timer" aria-label="Time remaining">10:00</p>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Exam progress" aria-valuemin="0" aria-valuemax="100">
+          <span id="progress-bar"></span>
+        </div>
+        <h2 id="question-heading" class="question-text"></h2>
+        <div id="answer-area" class="answer-area"></div>
+        <nav id="progress-dots" class="progress-dots" aria-label="Question navigation"></nav>
+        <div class="exam-actions">
+          <button id="back-button" class="button button-secondary" type="button">Back</button>
+          <button id="next-button" class="button button-primary" type="button">Next</button>
+          <button id="submit-button" class="button button-submit" type="button" hidden>Submit exam</button>
+        </div>
+      </section>
+
+      <!-- Result screen -->
+      <section id="result-screen" class="screen" aria-labelledby="result-title" hidden>
+        <h2 id="result-title">Exam results</h2>
+        <p class="result-student">Student: <strong id="result-name"></strong></p>
+        <p id="result-status" class="result-status" role="status" hidden></p>
+        <p id="result-score" class="result-score"></p>
+        <h3 class="review-heading">Answer review</h3>
+        <ol id="review-list" class="review-list"></ol>
+        <button id="retake-button" class="button button-primary" type="button">Retake exam</button>
+      </section>
+    </section>
+    <footer class="page-footer">Work carefully. You’ve got this.</footer>
+  </main>
+</body>
+</html>
